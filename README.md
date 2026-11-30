@@ -13,7 +13,7 @@ This is a static site with no build step. Vercel serves the files in this reposi
 | `index.html` | Home page |
 | `finance/`, `engineering/` | Project listing pages and the three project pages |
 | `notes/` | Three short research notes (linked from the home page) |
-| `brokie/` | Brokie app landing page (public, indexed; not linked from the home page). Self-contained: its own fonts, icons and social card in `brokie/assets/`. On launch day, paste the App Store link into `APP_STORE_URL` at the top of the page's script and every "Get notified" button becomes a download button. `brokie/privacy-policy` and `brokie/support` stay noindex |
+| `brokie/` | Brokie project page (indexed; not linked from the home page yet), with an in-browser lesson demo. When the app is live, paste the App Store link into `APP_STORE_URL` in the page script and the "coming soon" button becomes a link. `brokie/privacy-policy` and `brokie/support` stay noindex |
 | `nard/` | Nard app privacy policy and support (unlisted, noindex) |
 | `cv/`, `contact/`, `privacy/`, `404.html` | Utility pages |
 | `assets/site.css` | The one stylesheet, including dark mode |
