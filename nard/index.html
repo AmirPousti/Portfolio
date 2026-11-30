@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <title>Nard: Persian backgammon – Amir Pousti</title>
+  <meta name="description" content="Nard, a Persian backgammon game for iPhone that I designed and built: five boards drawn from Persian crafts, four computer levels, seven lessons, no ads. Play it in the browser.">
+  <link rel="canonical" href="https://www.amirpousti.com/nard">
+  <link rel="icon" href="/favicon.ico?v=393a34c421" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="icon" href="/assets/favicon.svg?v=393a34c421" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=393a34c421" sizes="180x180">
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=cab02e71fc">
+  <script type="module" src="/assets/vercel-analytics.mjs"></script>
+  <script type="module" src="/assets/google-analytics.mjs?v=944740d9be"></script>
+  <script type="module" src="/assets/site-ui.mjs?v=bc93c44b9f"></script>
+  <meta content="Nard: Persian backgammon – Amir Pousti" property="og:title"/>
+  <meta content="Nard, a Persian backgammon game for iPhone that I designed and built: five boards drawn from Persian crafts, four computer levels, seven lessons, no ads. Play it in the browser." property="og:description"/>
+  <meta content="https://www.amirpousti.com/nard" property="og:url"/>
+  <meta content="website" property="og:type"/>
+  <meta content="Amir Pousti" property="og:site_name"/>
+  <meta content="en_GB" property="og:locale"/>
+  <meta content="https://www.amirpousti.com/assets/social-default.jpg" property="og:image"/>
+  <meta content="1200" property="og:image:width"/>
+  <meta content="627" property="og:image:height"/>
+  <meta content="Amir Pousti – Finance and engineering · London" property="og:image:alt"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Nard: Persian backgammon – Amir Pousti" name="twitter:title"/>
+  <meta content="Nard, a Persian backgammon game for iPhone that I designed and built: five boards drawn from Persian crafts, four computer levels, seven lessons, no ads. Play it in the browser." name="twitter:description"/>
+  <meta content="https://www.amirpousti.com/assets/social-default.jpg" name="twitter:image"/>
+  <meta content="Amir Pousti – Finance and engineering · London" name="twitter:image:alt"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Amir Pousti","url":"https://www.amirpousti.com/","email":"mailto:amir@amirpousti.com","jobTitle":"Finance and engineering graduate","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Queen Mary University of London"},{"@type":"CollegeOrUniversity","name":"University College London"}],"sameAs":["https://www.linkedin.com/in/amirpousti"]}</script>
+  <style>
+    /* Brokie page only. Site style outside the phones; inside every phone is the real app (screenshots, and the live lesson). */
+    .bk-sec { margin-top: var(--section); }
+    .bk-sec > h2 { max-width: 22ch; }
+    .bk-sec > p { max-width: 62ch; }
+    .bk-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); align-items: center; }
+    @media (min-width: 900px) { .bk-split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); } }
+    .bk-split p + p { margin-top: var(--s-4); }
+
+    /* A phone with a real app screenshot inside. --w sets the width. */
+    .bk-ph { --w: 220px; flex: none; position: relative; width: var(--w); padding: calc(var(--w) * .031); border-radius: calc(var(--w) * .138); background: #101513; box-shadow: inset 0 0 0 2px #2A3230, 0 28px 56px -30px rgba(0,0,0,.5); }
+    .bk-ph::before { content: ""; position: absolute; left: 50%; top: calc(var(--w) * .056); width: calc(var(--w) * .3); height: calc(var(--w) * .087); transform: translateX(-50%); border-radius: 99px; background: #000; z-index: 1; }
+    .bk-ph img { display: block; width: 100%; height: auto; aspect-ratio: 1206 / 2622; border-radius: calc(var(--w) * .108); }
+    .bk-shots { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 3vw, 40px); background: var(--plate); border-radius: var(--radius); padding: clamp(28px, 5vw, 56px) clamp(16px, 3vw, 40px); overflow-x: auto; scroll-snap-type: x mandatory; }
+    .bk-shots figure { margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .bk-shots figcaption { font-size: .875rem; color: var(--muted); text-align: center; }
+    .bk-shots figure:nth-child(2) .bk-ph { transform: translateY(-14px); }
+    @media (max-width: 760px) { .bk-shots { justify-content: flex-start; } .bk-shots figure:nth-child(2) .bk-ph { transform: none; } }
+    .bk-shots .arrow { font-size: 1.75rem; color: var(--muted); }
+
+    /* Jargon cloud */
+    .bk-cloud { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: clamp(20px, 3vw, 36px); background: var(--plate); border-radius: var(--radius); }
+    .bk-cloud span { padding: .45em .9em; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); white-space: nowrap; letter-spacing: -.01em; }
+    .bk-cloud .s1 { font-size: 1.35rem; } .bk-cloud .s2 { font-size: 1.05rem; } .bk-cloud .s3 { font-size: .875rem; color: var(--muted); }
+
+    /* How a lesson works */
+    .bk-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--s-5); margin-top: var(--s-7); }
+    @media (min-width: 560px) { .bk-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1000px) { .bk-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .bk-step .bk-frame { background: var(--plate); border-radius: var(--radius); padding: 24px 0 0; height: 330px; overflow: hidden; display: flex; justify-content: center; }
+    .bk-step .bk-ph { --w: 190px; }
+    .bk-step h3 { font-size: 1.125rem; letter-spacing: -.015em; margin-top: var(--s-4); }
+    .bk-step p { color: var(--muted); font-size: .9375rem; margin-top: 4px; }
+    .bk-step .n { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+
+    /* The live lesson: the app itself, running in a phone */
+    .bk-try { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); margin-top: var(--s-6); align-items: center; }
+    @media (min-width: 900px) { .bk-try { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); } }
+    .bk-app { --s: .85; width: calc(390px * var(--s)); height: calc(844px * var(--s)); margin: 0 auto; }
+    .bk-app-in { width: 390px; height: 844px; transform: scale(var(--s)); transform-origin: 0 0; position: relative; border-radius: 54px; background: #101513; padding: 12px; box-shadow: inset 0 0 0 2px #2A3230, 0 40px 90px -40px rgba(0,0,0,.5); }
+    .bk-app-in::before { content: ""; position: absolute; left: 50%; top: 22px; width: 120px; height: 34px; transform: translateX(-50%); border-radius: 20px; background: #000; z-index: 2; pointer-events: none; }
+    .bk-app-in iframe { display: block; width: 366px; height: 820px; border: 0; border-radius: 42px; background: #F8F9F3; }
+    @media (prefers-color-scheme: dark) { .bk-app-in iframe { background: #121917; } }
+    .bk-notes { margin: 0; }
+    .bk-notes > div { padding: 16px 0; border-top: 1px solid var(--rule-soft); display: grid; gap: 4px var(--s-6); }
+    @media (min-width: 720px) { .bk-notes > div { grid-template-columns: 120px minmax(0, 1fr); } }
+    .bk-notes dt { font-size: .875rem; font-weight: 500; color: var(--muted); }
+    .bk-notes dd { margin: 0; }
+    .bk-notes + .ap-explorer-note { margin-top: var(--s-5); }
+
+    /* Timeline */
+    .bk-time { list-style: none; padding: 0; margin: var(--s-7) 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    @media (min-width: 760px) { .bk-time { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); } }
+    @media (min-width: 1100px) { .bk-time { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .bk-time li { margin: 0; position: relative; padding: 18px 0 14px 22px; border-left: 1px solid var(--rule); }
+    @media (min-width: 760px) { .bk-time li { padding: 22px 12px 0 0; border-left: 0; border-top: 1px solid var(--rule); } }
+    .bk-time li::before { content: ""; position: absolute; left: -5px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1.5px var(--ink); }
+    @media (min-width: 760px) { .bk-time li::before { left: 0; top: -5px; } }
+    .bk-time li.now::before { background: var(--ink); }
+    .bk-time strong { display: block; color: var(--ink); font-weight: 500; letter-spacing: -.01em; }
+    .bk-time span { display: block; color: var(--muted); font-size: .9375rem; margin-top: 2px; }
+
+    /* Course map */
+    .bk-courses { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--s-5); margin-top: var(--s-7); }
+    @media (min-width: 640px) { .bk-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1000px) { .bk-courses { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .bk-course { border-top: 1px solid var(--ink); padding-top: 14px; }
+    .bk-course.soon { border-top-color: var(--rule); }
+    .bk-course h3 { font-size: 1.0625rem; letter-spacing: -.012em; min-height: 2.5em; }
+    .bk-course.soon h3 { color: var(--muted); }
+    .bk-dots { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 10px; min-height: 22px; align-content: flex-start; }
+    .bk-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+    .bk-course.soon .bk-dots i { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+    .bk-course p { font-size: .875rem; color: var(--muted); }
+    .bk-course p strong { color: var(--ink); font-weight: 500; }
+
+    /* Nard extras */
+    .bk-no { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-content: center; padding: clamp(24px, 4vw, 44px); background: var(--plate); border-radius: var(--radius); }
+    .bk-no span { display: inline-flex; align-items: center; gap: 10px; padding: .55em 1.05em; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-size: 1.0625rem; }
+    .bk-no span s { color: var(--ink); text-decoration-thickness: 1.5px; }
+    .bk-no span.yes { border-color: var(--ink); color: var(--ink); }
+    .bk-boards { display: flex; gap: clamp(12px, 2vw, 24px); justify-content: center; background: var(--plate); border-radius: var(--radius); padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 32px); overflow-x: auto; scroll-snap-type: x mandatory; margin-top: var(--s-7); }
+    .bk-boards figure { margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .bk-boards .bk-ph { --w: 176px; }
+    .bk-boards figcaption { text-align: center; font-size: .875rem; color: var(--muted); line-height: 1.35; }
+    .bk-boards figcaption b { display: block; color: var(--ink); font-weight: 500; font-size: .9375rem; }
+    @media (max-width: 1000px) { .bk-boards { justify-content: flex-start; } }
+  </style>
+</head>
+<body class="page-nard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <dialog class="ap-consent" id="analytics-consent" aria-labelledby="cookie-heading" aria-describedby="cookie-description" hidden>
+    <div class="ap-consent-copy">
+      <h2 id="cookie-heading">Cookies</h2>
+      <p id="cookie-description">Optional cookies help me understand how this site is used.</p>
+      <a class="ap-consent-privacy" href="/privacy">Privacy policy</a>
+    </div>
+    <div class="ap-consent-actions">
+      <button type="button" id="analytics-allow">Accept</button>
+      <button type="button" id="analytics-decline">Decline</button>
+    </div>
+  </dialog>
+  <p class="sr-only" id="analytics-status" role="status"></p>
+  <header class="ap-header" id="site-header">
+    <a class="ap-wordmark" href="/" aria-label="Amir Pousti – home"><span class="ap-wordmark-full">Amir Pousti</span><span class="ap-wordmark-short" aria-hidden="true">AP</span></a>
+    <nav class="ap-nav" aria-label="Portfolio navigation"><a href="/finance">Finance</a><a href="/engineering">Engineering</a><a href="/apps" aria-current="true">Apps</a><a href="/cv">CV</a><a href="/contact">Contact</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+<article class="ap-page">
+<nav aria-label="Breadcrumb" class="ap-breadcrumb"><a href="/apps">Apps</a><span aria-hidden="true">/</span><span>Nard</span></nav>
+<header class="ap-case-hero">
+<div>
+<p class="ap-eyebrow">iPhone game · Designed and built · 2026</p>
+<h1>Nard: Persian backgammon, quick and quiet</h1>
+<p class="ap-deck">Takhteh nard as it is played at home in Iran, on boards drawn from Persian crafts and history. No ads, nothing to buy, just the game.</p>
+<div aria-label="Project details" class="ap-case-meta">
+<div><span>Role</span><strong>Designed and built</strong></div>
+<div><span>Platform</span><strong>iPhone</strong></div>
+<div><span>Boards</span><strong>5 Persian designs</strong></div>
+<div><span>Price</span><strong>Free, no ads</strong></div>
+</div>
+<div class="ap-actions ap-case-downloads">
+<a class="ap-action ap-action-primary" href="#play">Play a game<span aria-hidden="true" class="ap-glyph">↓</span></a>
+<a class="ap-action" id="app-store-link" aria-disabled="true">App Store</a>
+</div>
+</div>
+</header>
+
+<div class="bk-shots">
+<figure><div class="bk-ph"><img src="/nard/img/home.jpg" width="480" height="1044" alt="Nard's home screen: the name in English and Persian, under a strip of khatam inlay" decoding="async"></div><figcaption>Nard · تخته نرد</figcaption></figure>
+<figure><div class="bk-ph"><img src="/nard/img/khatam.jpg" width="480" height="1044" alt="A game on the Khatam board, with mosaic stars inlaid in the wood" decoding="async"></div><figcaption>The Khatam board</figcaption></figure>
+<figure><div class="bk-ph"><img src="/nard/img/lesson.jpg" width="480" height="1044" alt="A Learn lesson on making points, with arrows showing the best opening move" decoding="async"></div><figcaption>Learn by playing</figcaption></figure>
+</div>
+
+<section class="bk-sec bk-split" id="nard-idea">
+<div>
+<p class="ap-label">The idea</p>
+<h2>Backgammon is underrated. Its apps make it worse.</h2>
+<p>The backgammon games on the App Store are slow, full of adverts or built to sell coins. Nard is the opposite: it opens straight to the board, plays fast and never asks for anything.</p>
+<p>It is made for the people and for the game, so there is nothing to pay for, now or later.</p>
+</div>
+<div class="bk-no" aria-label="What Nard does not have">
+<span><s>Adverts</s></span><span><s>Purchases</s></span><span><s>Subscriptions</s></span><span><s>Accounts</s></span><span><s>Tracking</s></span><span><s>Internet needed</s></span><span class="yes">Just the board and the dice</span>
+</div>
+</section>
+
+<section class="bk-sec" id="nard-boards">
+<p class="ap-label">Five boards</p>
+<h2>Drawn from Persian crafts and history.</h2>
+<p>Every board is drawn in code, so it stays sharp on any screen. Switch between them in Settings, even in the middle of a game.</p>
+<div class="bk-boards">
+<figure><div class="bk-ph"><img src="/nard/img/khatam.jpg" width="480" height="1044" alt="The Khatam board" loading="lazy" decoding="async"></div><figcaption><b>Khatam</b>The micro-mosaic of Isfahan</figcaption></figure>
+<figure><div class="bk-ph"><img src="/nard/img/gerdoo.jpg" width="480" height="1044" alt="The Gerdoo board" loading="lazy" decoding="async"></div><figcaption><b>Gerdoo</b>Walnut, bone and brass</figcaption></figure>
+<figure><div class="bk-ph"><img src="/nard/img/firoozeh.jpg" width="480" height="1044" alt="The Firoozeh board" loading="lazy" decoding="async"></div><figcaption><b>Firoozeh</b>Turquoise stone</figcaption></figure>
+<figure><div class="bk-ph"><img src="/nard/img/tabriz.jpg" width="480" height="1044" alt="The Tabriz board" loading="lazy" decoding="async"></div><figcaption><b>Tabriz</b>A carpet, medallion and all</figcaption></figure>
+<figure><div class="bk-ph"><img src="/nard/img/kourosh.jpg" width="480" height="1044" alt="The Kourosh board" loading="lazy" decoding="async"></div><figcaption><b>Kourosh</b>The Cyrus Cylinder in clay</figcaption></figure>
+</div>
+</section>
+
+<section aria-labelledby="play-heading" class="ap-explorer" id="play">
+<div class="ap-explorer-heading">
+<div><p class="ap-eyebrow">Play a game</p><h2 id="play-heading">The whole game, in your browser.</h2></div>
+<p class="ap-label">Nard 1.0</p>
+</div>
+<p class="ap-explorer-intro">This is the real app. Tap Play, pick a level and Start, then roll and tap a checker: every legal move lights up.</p>
+<div class="bk-try">
+<div class="bk-app" id="bk-app"><div class="bk-app-in"><iframe src="/nard/play/" title="Nard: play Persian backgammon" loading="lazy"></iframe></div></div>
+<div>
+<dl class="bk-notes">
+<div><dt>Four levels</dt><dd>From an easy first opponent to one that looks ahead at every roll you could make next.</dd></div>
+<div><dt>Two players</dt><dd>Pass the phone across the table and play a friend.</dd></div>
+<div><dt>Help</dt><dd>Undo your last move, or ask for a hint to see what the strongest level would play.</dd></div>
+<div><dt>Learn</dt><dd>Never played? The book icon on the home screen opens seven short lessons that put you on the board with a set roll.</dd></div>
+<div><dt>House rules</dt><dd>Takhteh nard: no doubling cube. Single games or matches to 3, 5 or 7, where a mars scores 2 and a backgammon 3.</dd></div>
+</dl>
+<p class="ap-explorer-note">Your games and records here stay in this browser only.</p>
+</div>
+</div>
+</section>
+
+<section class="bk-sec" id="nard-next">
+<p class="ap-label">What comes next</p>
+<h2>An update that feels more like a real board.</h2>
+<p>Version 1.0 is out. The next update is built around playing on a real wooden board at home.</p>
+<ol class="bk-time">
+<li><strong>Released</strong><span>Nard 1.0: five boards, four levels, seven lessons.</span></li>
+<li><strong>Tap the dice</strong><span>The dice wait in the middle of the board; tap them to roll.</span></li>
+<li><strong>Wooden sounds</strong><span>Dice that click like wood, with a tap in your hand as each one lands.</span></li>
+<li><strong>A tougher opponent</strong><span>A stronger computer for players who have outgrown Very hard.</span></li>
+<li><strong>Any screen</strong><span>Proper layouts for an iPhone held sideways and for the foldable iPhone.</span></li>
+<li class="now"><strong>Later</strong><span>Online play against friends.</span></li>
+</ol>
+</section>
+
+<nav aria-label="Case study navigation" class="ap-case-end-nav">
+<a class="ap-text-link" href="/apps"><span aria-hidden="true" class="ap-glyph ap-glyph-back">←</span>All apps</a>
+<a class="ap-text-link" href="/brokie">Next: Brokie<span aria-hidden="true" class="ap-glyph">→</span></a>
+</nav>
+</article>
+  </main>
+  <footer class="ap-footer">
+    <a class="ap-wordmark" href="/">Amir Pousti</a>
+    <span>London, 2026</span>
+    <nav aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/finance">Finance</a>
+      <a href="/engineering">Engineering</a>
+      <a href="/apps">Apps</a>
+      <a href="/cv">CV</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <button class="ap-analytics-settings" id="analytics-settings" type="button" aria-controls="analytics-consent" aria-haspopup="dialog" hidden>Cookie settings</button>
+    </nav>
+  </footer>
+<script>
+(() => {
+  // Paste Nard's App Store link here and the button becomes a link.
+  const APP_STORE_URL = '';
+  const store = document.getElementById('app-store-link');
+  if (APP_STORE_URL) {
+    store.href = APP_STORE_URL; store.target = '_blank'; store.rel = 'noopener noreferrer';
+    store.removeAttribute('aria-disabled');
+    store.innerHTML = 'App Store<span aria-hidden="true" class="ap-glyph">↗</span>';
+  } else { store.hidden = true; }
+
+  // Fit the live game (a 390 × 844 phone) to the space available.
+  const box = document.getElementById('bk-app');
+  const fit = () => { const w = box.parentElement.clientWidth; box.style.setProperty('--s', Math.min(1, w / 390, 760 / 844).toFixed(3)); };
+  fit(); addEventListener('resize', fit, {passive: true});
+})();
+</script>
+</body>
+</html>

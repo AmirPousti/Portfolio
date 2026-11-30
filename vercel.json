@@ -54,7 +54,7 @@
       ]
     },
     {
-      "source": "/brokie/(privacy-policy|support|try)(.*)",
+      "source": "/(brokie|nard)/(privacy-policy|support|try|play)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
