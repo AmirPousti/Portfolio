@@ -34,8 +34,87 @@
   <meta content="Amir Pousti – Finance and engineering · London" name="twitter:image:alt"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Amir Pousti","url":"https://www.amirpousti.com/","email":"mailto:amir@amirpousti.com","jobTitle":"Finance and engineering graduate","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Queen Mary University of London"},{"@type":"CollegeOrUniversity","name":"University College London"}],"sameAs":["https://www.linkedin.com/in/amirpousti"]}</script>
   <style>
-    /* Brokie page only: the lesson demo. Monochrome like the rest of the site; blue and red only inside the lesson. */
-    .bk-try { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); margin-top: var(--s-6); align-items: start; }
+    /* Brokie page only. Monochrome like the rest of the site; blue (and red for a wrong answer) only inside the app screens. */
+    .bk-sec { margin-top: var(--section); }
+    .bk-sec > h2 { max-width: 22ch; }
+    .bk-sec > p { max-width: 62ch; }
+    .bk-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); align-items: center; }
+    @media (min-width: 900px) { .bk-split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); } }
+    .bk-split p + p { margin-top: var(--s-4); }
+
+    /* Small static phones */
+    .bk-mini { flex: none; width: 214px; height: 446px; border-radius: 36px; padding: 7px; background: #121212; box-shadow: 0 0 0 1px var(--rule), 0 24px 48px -28px rgba(0,0,0,.45); }
+    .bk-mini .sc { position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: var(--paper); color: var(--text); padding: 40px 14px 14px; font-size: 11px; line-height: 1.35; display: flex; flex-direction: column; gap: 9px; }
+    .bk-mini .sc::before { content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 62px; height: 18px; border-radius: 12px; background: #121212; }
+    .bk-mini .t { font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+    .bk-mini .k { font-size: 9.5px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+    .bk-mini .cap { font-size: 14px; font-weight: 600; letter-spacing: -.015em; line-height: 1.22; color: var(--ink); }
+    .bk-mini .cap b { font-weight: 600; color: var(--blue); }
+    .bk-mini .seg { display: flex; padding: 2px; border-radius: 7px; background: var(--plate); font-size: 10px; font-weight: 500; }
+    .bk-mini .seg span { flex: 1; text-align: center; padding: 4px 0; border-radius: 5px; color: var(--muted); }
+    .bk-mini .seg span:first-child { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); }
+    .bk-mini .top { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+    .bk-mini .top i { flex: 1; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--ink) var(--p, 50%), var(--plate-2) var(--p, 50%)); }
+    .bk-mini .top em { font-style: normal; color: var(--red); font-weight: 600; font-size: 10px; }
+    .bk-mini .bars { flex: 1; display: flex; align-items: flex-end; gap: 5px; border: 1px solid var(--rule); border-radius: 10px; padding: 14px 8px 8px; }
+    .bk-mini .bars i { flex: 1; background: var(--ap-chart-ink); border-radius: 3px 3px 1px 1px; }
+    .bk-mini .bars i.hi { background: var(--blue); }
+    .bk-mini .btn { margin-top: auto; height: 32px; border-radius: 8px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 11px; font-weight: 500; }
+    .bk-mini .row { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; padding: 8px 0; border-bottom: 1px solid var(--rule-soft); }
+    .bk-mini .row strong { font-weight: 500; color: var(--ink); font-size: 11.5px; }
+    .bk-mini .row span { color: var(--muted); font-size: 10px; text-align: right; }
+    .bk-mini .row i { grid-column: 1 / -1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--p), var(--plate-2) var(--p)); }
+    .bk-mini .row.soon strong { color: var(--muted); }
+    .bk-mini .opt { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--ink); }
+    .bk-mini .opt.ok { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); color: var(--blue); }
+    .bk-mini .fb { background: var(--plate); border-radius: 8px; padding: 9px 10px; font-size: 10.5px; }
+    .bk-mini .fb strong { display: block; color: var(--blue); font-size: 12px; font-weight: 600; }
+    .bk-mini .lines { display: flex; flex-direction: column; gap: 5px; }
+    .bk-mini .lines i { height: 5px; border-radius: 3px; background: var(--plate-2); }
+    .bk-mini .box { border: 1px solid var(--rule); border-radius: 8px; padding: 9px; display: flex; flex-direction: column; gap: 5px; }
+
+    /* Hero gallery */
+    .bk-gallery { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 3vw, 40px); background: var(--plate); border-radius: var(--radius); padding: clamp(28px, 5vw, 56px) clamp(16px, 3vw, 40px); overflow-x: auto; scroll-snap-type: x mandatory; }
+    .bk-gallery figure { margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .bk-gallery figcaption, .bk-ba figcaption { font-size: .875rem; color: var(--muted); text-align: center; }
+    .bk-gallery figure:nth-child(2) .bk-mini { transform: translateY(-14px); }
+    @media (max-width: 760px) { .bk-gallery { justify-content: flex-start; } .bk-gallery figure:nth-child(2) .bk-mini { transform: none; } }
+
+    /* Jargon cloud */
+    .bk-cloud { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: clamp(20px, 3vw, 36px); background: var(--plate); border-radius: var(--radius); }
+    .bk-cloud span { padding: .45em .9em; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); white-space: nowrap; letter-spacing: -.01em; }
+    .bk-cloud .s1 { font-size: 1.35rem; } .bk-cloud .s2 { font-size: 1.05rem; } .bk-cloud .s3 { font-size: .875rem; color: var(--muted); }
+
+    /* How a lesson works */
+    .bk-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--s-5); margin-top: var(--s-7); }
+    @media (min-width: 640px) { .bk-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1000px) { .bk-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .bk-step h3 { font-size: 1.125rem; letter-spacing: -.015em; margin-top: var(--s-4); }
+    .bk-step p { color: var(--muted); font-size: .9375rem; margin-top: 4px; }
+    .bk-step .n { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+    .bk-illu { height: 168px; background: var(--plate); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+    .bk-illu .ln { height: 7px; border-radius: 4px; background: var(--plate-2); }
+    .bk-illu .ln.d { background: var(--ink); }
+    .bk-illu .ln.b { background: var(--blue); }
+    .bk-illu .wave { display: flex; align-items: center; gap: 3px; height: 26px; margin-top: 8px; }
+    .bk-illu .wave i { width: 3px; border-radius: 2px; background: var(--ink); }
+    .bk-illu .play { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; margin-right: 8px; }
+    .bk-illu .play::after { content: ""; border-left: 8px solid var(--paper); border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+    .bk-illu .pill { align-self: flex-start; margin-top: 6px; font-size: .75rem; padding: 5px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); }
+    .bk-illu .cols { flex: 1; display: flex; align-items: flex-end; gap: 6px; }
+    .bk-illu .cols i { flex: 1; background: var(--ap-chart-ink); border-radius: 3px 3px 1px 1px; }
+    .bk-illu .cols i.hi { background: var(--blue); }
+    .bk-illu .track { position: relative; height: 2px; background: var(--rule); margin: 12px 0 4px; }
+    .bk-illu .track::before { content: ""; position: absolute; left: 0; width: 58%; height: 2px; background: var(--ink); }
+    .bk-illu .track::after { content: ""; position: absolute; left: 58%; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); border: 3px solid var(--plate); box-shadow: 0 0 0 1px var(--ink); transform: translate(-50%, -50%); }
+    .bk-illu .op { height: 26px; border-radius: 7px; border: 1px solid var(--rule); background: var(--paper); display: flex; align-items: center; padding: 0 10px; }
+    .bk-illu .op i { height: 5px; width: 55%; border-radius: 3px; background: var(--plate-2); }
+    .bk-illu .op.ok { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); justify-content: space-between; }
+    .bk-illu .op.ok i { background: var(--blue); opacity: .5; }
+    .bk-illu .op.ok::after { content: "✓"; color: var(--blue); font-size: 13px; font-weight: 600; }
+
+    /* Playable lesson */
+    .bk-try { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); margin-top: var(--s-6); align-items: center; }
     @media (min-width: 900px) { .bk-try { grid-template-columns: 340px minmax(0, 1fr); gap: var(--s-8); } }
     .bk-device { width: 100%; max-width: 340px; margin: 0 auto; }
     .bk-phone { position: relative; height: 700px; border-radius: 48px; padding: 10px; background: #121212; box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -36px rgba(0,0,0,.45); }
@@ -96,15 +175,44 @@
     .bk-foot .bk-next[disabled] { opacity: .35; cursor: default; }
     .bk-device figcaption { margin-top: var(--s-4); font-size: .875rem; color: var(--muted); text-align: center; }
     .bk-notes { margin: 0; }
-    .bk-notes > div { padding: 14px 0; border-top: 1px solid var(--rule-soft); display: grid; gap: 4px var(--s-6); }
-    @media (min-width: 720px) { .bk-notes > div { grid-template-columns: 120px minmax(0, 1fr); } }
+    .bk-notes > div { padding: 16px 0; border-top: 1px solid var(--rule-soft); display: grid; gap: 4px var(--s-6); }
+    @media (min-width: 720px) { .bk-notes > div { grid-template-columns: 110px minmax(0, 1fr); } }
     .bk-notes dt { font-size: .875rem; font-weight: 500; color: var(--muted); }
     .bk-notes dd { margin: 0; }
-    .bk-soon td { color: var(--muted); }
-    .bk-table th, .bk-table td { text-align: left !important; vertical-align: top; }
-    .bk-table-num th:last-child, .bk-table-num td:last-child { text-align: right !important; white-space: nowrap; }
-    .bk-table td:first-child { white-space: nowrap; padding-right: var(--s-5); }
-    .bk-try + .ap-explorer-note, .bk-notes + .ap-explorer-note { margin-top: var(--s-5); }
+    .bk-notes + .ap-explorer-note { margin-top: var(--s-5); }
+
+    /* Before and after */
+    .bk-ba { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 4vw, 48px); background: var(--plate); border-radius: var(--radius); padding: clamp(28px, 5vw, 48px) 16px; flex-wrap: wrap; }
+    .bk-ba figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .bk-ba .arrow { font-size: 1.75rem; color: var(--muted); }
+    @media (max-width: 560px) { .bk-ba .arrow { transform: rotate(90deg); } }
+    .bk-ba figure:first-child .bk-mini { opacity: .9; }
+
+    /* Timeline */
+    .bk-time { list-style: none; padding: 0; margin: var(--s-7) 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    @media (min-width: 760px) { .bk-time { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); } }
+    @media (min-width: 1100px) { .bk-time { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .bk-time li { margin: 0; position: relative; padding: 18px 0 14px 22px; border-left: 1px solid var(--rule); }
+    @media (min-width: 760px) { .bk-time li { padding: 22px 12px 0 0; border-left: 0; border-top: 1px solid var(--rule); } }
+    .bk-time li::before { content: ""; position: absolute; left: -5px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1.5px var(--ink); }
+    @media (min-width: 760px) { .bk-time li::before { left: 0; top: -5px; } }
+    .bk-time li.now::before { background: var(--ink); }
+    .bk-time strong { display: block; color: var(--ink); font-weight: 500; letter-spacing: -.01em; }
+    .bk-time span { display: block; color: var(--muted); font-size: .9375rem; margin-top: 2px; }
+
+    /* Course map */
+    .bk-courses { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--s-5); margin-top: var(--s-7); }
+    @media (min-width: 640px) { .bk-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1000px) { .bk-courses { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .bk-course { border-top: 1px solid var(--ink); padding-top: 14px; }
+    .bk-course.soon { border-top-color: var(--rule); }
+    .bk-course h3 { font-size: 1.0625rem; letter-spacing: -.012em; min-height: 2.5em; }
+    .bk-course.soon h3 { color: var(--muted); }
+    .bk-dots { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 10px; min-height: 22px; align-content: flex-start; }
+    .bk-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+    .bk-course.soon .bk-dots i { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+    .bk-course p { font-size: .875rem; color: var(--muted); }
+    .bk-course p strong { color: var(--ink); font-weight: 500; }
     @media (prefers-reduced-motion: reduce) { .bk-bar i, .bk-col i, .bk-text .w { transition: none; } }
   </style>
 </head>
@@ -131,14 +239,14 @@
 <nav aria-label="Breadcrumb" class="ap-breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Brokie</span></nav>
 <header class="ap-case-hero">
 <div>
-<p class="ap-eyebrow">iPhone app · Co-founder · Nov 2026</p>
+<p class="ap-eyebrow">iPhone app · Co-founder · 2026</p>
 <h1>Brokie: a master’s in finance, three minutes a day</h1>
-<p class="ap-deck">A game-like app that teaches finance at master’s depth to people with no finance background. Each lesson is a short animated story with questions, and every course ends in an exam.</p>
+<p class="ap-deck">A game-like app that turns the ideas from a finance degree into short animated lessons anyone can follow.</p>
 <div aria-label="Project details" class="ap-case-meta">
 <div><span>Role</span><strong>Co-founder</strong></div>
-<div><span>Platform</span><strong>iPhone · iOS 15 and later</strong></div>
-<div><span>Content</span><strong>5 courses · 74 lessons</strong></div>
-<div><span>Status</span><strong>Preparing 1.0.1 for the App Store</strong></div>
+<div><span>Platform</span><strong>iPhone</strong></div>
+<div><span>Lessons</span><strong>74 across 5 courses</strong></div>
+<div><span>Status</span><strong>Coming to the App Store</strong></div>
 </div>
 <div class="ap-actions ap-case-downloads">
 <a class="ap-action ap-action-primary" href="#try">Try a lesson<span aria-hidden="true" class="ap-glyph">↓</span></a>
@@ -147,71 +255,105 @@
 </div>
 </header>
 
-<div class="ap-research-shell">
-<nav aria-label="Brokie project sections" class="ap-toc ap-research-toc">
-<span>On this page</span>
-<a href="#brokie-problem">The problem</a>
-<a href="#brokie-product">The product</a>
-<a href="#try">Try a lesson</a>
-<a href="#brokie-courses">Courses</a>
-<a href="#brokie-iterations">How the lessons changed</a>
-<a href="#brokie-build">How it is built</a>
-<a href="#brokie-lessons">Decisions and lessons</a>
-</nav>
+<div class="bk-gallery" role="img" aria-label="Three Brokie screens: the course list, an animated lesson and a question answered correctly">
+<figure aria-hidden="true">
+<div class="bk-mini"><div class="sc">
+<span class="k">Your courses</span>
+<span class="t">Courses</span>
+<div class="row"><strong>Basic Finance</strong><span>Passed ✓</span><i style="--p:100%"></i></div>
+<div class="row"><strong>Corporate Finance</strong><span>9 / 15</span><i style="--p:60%"></i></div>
+<div class="row"><strong>Valuation</strong><span>3 / 11</span><i style="--p:27%"></i></div>
+<div class="row"><strong>Capital Markets</strong><span>2 / 21</span><i style="--p:10%"></i></div>
+<div class="row"><strong>Economics</strong><span>0 / 6</span><i style="--p:0%"></i></div>
+<div class="row soon"><strong>Wealth Management</strong><span>Soon</span></div>
+</div></div>
+<figcaption>Five courses</figcaption>
+</figure>
+<figure aria-hidden="true">
+<div class="bk-mini"><div class="sc">
+<div class="top"><span>×</span><i style="--p:55%"></i><em>♥ 5</em></div>
+<div class="seg"><span>Watch</span><span>Read</span></div>
+<span class="k">Valuation · Step 3</span>
+<p class="cap">$1,000 in five years is worth about <b>$681</b> today.</p>
+<div class="bars"><i class="hi" style="height:58%"></i><i style="height:63%"></i><i style="height:68%"></i><i style="height:73%"></i><i style="height:79%"></i><i style="height:86%"></i></div>
+<div class="btn">Pause</div>
+</div></div>
+<figcaption>Animated lessons</figcaption>
+</figure>
+<figure aria-hidden="true">
+<div class="bk-mini"><div class="sc">
+<div class="top"><span>×</span><i style="--p:90%"></i><em>♥ 4</em></div>
+<span class="k">Question</span>
+<p class="cap">Inflation is 3% and your pay rise is 3%. Your buying power:</p>
+<div class="opt">Went up</div>
+<div class="opt ok">Stayed the same</div>
+<div class="opt">Went down</div>
+<div class="fb"><strong>Correct.</strong>Prices rose exactly as fast as your pay.</div>
+<div class="btn">Continue</div>
+</div></div>
+<figcaption>Questions after every lesson</figcaption>
+</figure>
+</div>
 
-<div class="ap-research-grid">
-<div class="ap-report-main">
-<section class="ap-report-section ap-report-lede" id="brokie-problem">
-<p class="ap-label">The problem</p>
-<h2>Finance is taught as if everyone already speaks it.</h2>
-<p>News about interest rates, a payslip, a pension statement and every investing app assume a vocabulary most people were never taught. The material that explains it properly sits in degree courses and textbooks, which ask for hours at a time.</p>
-<p>Brokie takes the content of a finance master’s and cuts it into lessons short enough to finish on a commute: an idea, an example, something to try and a few questions to check it stuck.</p>
+<section class="bk-sec bk-split" id="brokie-problem">
+<div>
+<p class="ap-label">The idea</p>
+<h2>Finance has its own language. Most people were never taught it.</h2>
+<p>The news, a payslip, a pension and every investing app assume you already speak it. The proper explanations sit in degree courses and textbooks that ask for hours at a time.</p>
+<p>Brokie teaches it the way you would learn a language: a little every day, with plenty of practice.</p>
+</div>
+<div class="bk-cloud" aria-hidden="true">
+<span class="s2">Compound interest</span><span class="s3">Bid–ask spread</span><span class="s1">Inflation</span><span class="s3">Duration</span><span class="s2">P/E ratio</span>
+<span class="s1">Discounted cash flow</span><span class="s3">Liquidity</span><span class="s2">Yield curve</span><span class="s3">EBITDA</span>
+<span class="s2">Bonds</span><span class="s3">Quantitative easing</span><span class="s1">Interest rates</span><span class="s3">Options</span><span class="s2">WACC</span>
+<span class="s3">Credit score</span><span class="s2">Enterprise value</span><span class="s3">Recession</span><span class="s2">Free cash flow</span>
+</div>
 </section>
 
-<section class="ap-report-section" id="brokie-product">
-<p class="ap-label">The product</p>
-<h2>Watch it, read it, try it, then prove it.</h2>
-<p>Every lesson plays as an animated story: one line at a time, each with a chart or diagram that changes as it is explained. It can be watched with recorded narration or read in silence. Most lessons pause for a “Your turn” moment where you drag a number and watch the result move, and every lesson ends with questions. A wrong answer costs a heart and the question comes back until it is right.</p>
-<div class="ap-report-facts">
-<div><span>Lessons</span><strong>74</strong><small>All animated</small></div>
-<div><span>Courses live</span><strong>5</strong><small>5 more in writing</small></div>
-<div><span>Course exams</span><strong>70%</strong><small>Pass mark, 20 questions</small></div>
-<div><span>Data collected</span><strong>None</strong><small>No account, works offline</small></div>
+<section class="bk-sec" id="brokie-lesson">
+<p class="ap-label">How a lesson works</p>
+<h2>Watch it, read it, try it, prove it.</h2>
+<div class="bk-steps">
+<div class="bk-step">
+<div class="bk-illu" aria-hidden="true">
+<div class="ln d" style="width:92%"></div><div class="ln d" style="width:70%"></div><div class="ln" style="width:84%"></div>
+<div class="wave"><span class="play"></span><i style="height:30%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:25%"></i></div>
 </div>
-<p>A Daily tab builds a short path through the courses you have added, starting with the most basic, and a daily goal, streaks and certificates keep the habit going. Every lesson, exam and certificate is free; the only purchase is an optional heart refill.</p>
+<h3><span class="n">1</span>Watch</h3>
+<p>Each line is narrated while a chart builds on screen, so there is always something to look at.</p>
+</div>
+<div class="bk-step">
+<div class="bk-illu" aria-hidden="true">
+<div class="ln d" style="width:96%"></div><div class="ln d" style="width:88%"></div><div class="ln d" style="width:93%"></div><div class="ln d" style="width:60%"></div>
+<span class="pill">Continue</span>
+</div>
+<h3><span class="n">2</span>Read</h3>
+<p>The same lesson in silence, for a busy train without headphones.</p>
+</div>
+<div class="bk-step">
+<div class="bk-illu" aria-hidden="true">
+<div class="cols"><i class="hi" style="height:48%"></i><i style="height:56%"></i><i style="height:64%"></i><i style="height:73%"></i><i style="height:85%"></i></div>
+<div class="track"></div>
+</div>
+<h3><span class="n">3</span>Your turn</h3>
+<p>The lesson stops and hands you the number. Drag it and watch the answer move.</p>
+</div>
+<div class="bk-step">
+<div class="bk-illu" aria-hidden="true">
+<div class="op"><i></i></div><div class="op ok"><i></i></div><div class="op"><i></i></div>
+</div>
+<h3><span class="n">4</span>Prove it</h3>
+<p>Questions after every lesson, and an exam to finish each course. Pass and you earn a certificate.</p>
+</div>
+</div>
 </section>
-</div>
-
-<div aria-label="Brokie at a glance" class="ap-report-aside">
-<section class="ap-report-panel">
-<p class="ap-label">At a glance</p>
-<dl class="ap-report-data">
-<div><dt>Price</dt><dd>Free</dd></div>
-<div><dt>Purchases</dt><dd>Optional heart refills</dd></div>
-<div><dt>Account</dt><dd>None</dd></div>
-<div><dt>Currency</dt><dd>US dollars</dd></div>
-<div><dt>Narration</dt><dd>One recorded voice</dd></div>
-<div><dt>Age rating</dt><dd>4+</dd></div>
-</dl>
-</section>
-<section class="ap-report-panel">
-<p class="ap-label">Where it stands</p>
-<ul class="ap-report-limits">
-<li>Beta builds have been tested on my iPhone and by a small group of friends through TestFlight.</li>
-<li>Version 1.0.1 adds the in-app purchases and is being prepared for App Store review.</li>
-<li>Android is planned after the iPhone release.</li>
-</ul>
-</section>
-</div>
-</div>
 
 <section aria-labelledby="try-heading" class="ap-explorer" id="try">
 <div class="ap-explorer-heading">
 <div><p class="ap-eyebrow">Try a lesson</p><h2 id="try-heading">Why $1,000 later is worth less now.</h2></div>
-<p class="ap-label">Valuation &amp; Financial Modelling<br>Discounting cash flows</p>
+<p class="ap-label">From Valuation &amp; Financial Modelling</p>
 </div>
-<p class="ap-explorer-intro">A browser rebuild of one lesson’s structure. Press play to watch it, or switch to Read and step through at your own pace. It stops for you to drag the rate and to answer a question.</p>
-
+<p class="ap-explorer-intro">Press play, or switch to Read. The lesson stops for you to drag the rate and to answer a question.</p>
 <div class="bk-try">
 <figure class="bk-device">
 <div class="bk-phone">
@@ -250,87 +392,87 @@
 </div>
 </div>
 </div>
-<figcaption>Narration, sound and haptics are in the app only.</figcaption>
+<figcaption>In the app, a narrator reads every line.</figcaption>
 </figure>
-
 <div>
 <dl class="bk-notes">
-<div><dt>Watch</dt><dd>Lines appear as they would be spoken, and the chart changes with them. In the app a recorded narrator reads each line, with a speed control.</dd></div>
-<div><dt>Read</dt><dd>The same lesson with no sound, for a train without headphones. The whole line shows at once and you move on when ready.</dd></div>
-<div><dt>Your turn</dt><dd>The lesson stops and hands you the number. Thirty of these drag-to-explore scenes run across the five courses: budget splits, card repayments, margins, bond prices, option payoffs, WACC.</dd></div>
-<div><dt>Question</dt><dd>Each lesson ends with questions. A wrong answer costs one of five hearts, and the question comes back until it is right.</dd></div>
-<div><dt>One example</dt><dd>Corporate Finance and Valuation follow the same example café through every lesson, so the numbers in its statements, its valuation and the quizzes agree with each other.</dd></div>
+<div><dt>Watch</dt><dd>Words light up as they would be spoken and the chart moves with them.</dd></div>
+<div><dt>Read</dt><dd>The whole line at once. Move on when you are ready.</dd></div>
+<div><dt>Your turn</dt><dd>Drag the rate. Higher rates make the same future money worth less today.</dd></div>
+<div><dt>Question</dt><dd>Get it wrong and you lose a heart; the question waits until you get it right.</dd></div>
 </dl>
-<p class="ap-explorer-note">The rate slider uses the standard present-value formula, $1,000 ÷ (1 + rate)<sup>years</sup>. Educational, not financial advice.</p>
+<p class="ap-explorer-note">For learning, not financial advice.</p>
 </div>
 </div>
 </section>
 
-<section class="ap-report-section" id="brokie-courses">
+<section class="bk-sec" id="brokie-change">
+<p class="ap-label">How it changed</p>
+<h2>The first version was a textbook on a phone.</h2>
+<p>The first build explained each idea in a card of text, then asked five questions. Friends who tested it said the same thing: it was no better than a textbook. So the lessons were rebuilt as moving stories.</p>
+<div class="bk-ba" style="margin-top:var(--s-7)">
+<figure>
+<div class="bk-mini" aria-hidden="true"><div class="sc">
+<div class="top"><span>×</span><i style="--p:30%"></i><em>♥ 5</em></div>
+<span class="k">Lesson 3</span>
+<span class="t" style="font-size:15px">Present value</span>
+<div class="lines"><i style="width:100%"></i><i style="width:94%"></i><i style="width:98%"></i><i style="width:90%"></i><i style="width:96%"></i><i style="width:84%"></i><i style="width:97%"></i><i style="width:62%"></i></div>
+<div class="box"><span class="k">Example</span><div class="lines"><i style="width:95%"></i><i style="width:88%"></i><i style="width:70%"></i></div></div>
+<div class="lines"><i style="width:99%"></i><i style="width:91%"></i><i style="width:76%"></i></div>
+<div class="btn">Continue</div>
+</div></div>
+<figcaption>Before: a card of text</figcaption>
+</figure>
+<span class="arrow" aria-hidden="true">→</span>
+<figure>
+<div class="bk-mini" aria-hidden="true"><div class="sc">
+<div class="top"><span>×</span><i style="--p:55%"></i><em>♥ 5</em></div>
+<div class="seg"><span>Watch</span><span>Read</span></div>
+<span class="k">Step 3</span>
+<p class="cap">Run it backwards: it is worth <b>$681</b> today.</p>
+<div class="bars"><i class="hi" style="height:58%"></i><i style="height:63%"></i><i style="height:68%"></i><i style="height:73%"></i><i style="height:79%"></i><i style="height:86%"></i></div>
+<div class="btn">Pause</div>
+</div></div>
+<figcaption>After: an animated story</figcaption>
+</figure>
+</div>
+<ol class="bk-time">
+<li><strong>Text lessons</strong><span>First complete app: five courses, exams and certificates.</span></li>
+<li><strong>Honest feedback</strong><span>“No better than a textbook.”</span></li>
+<li><strong>Moving lessons</strong><span>The first module rebuilt as animated stories, to watch or read.</span></li>
+<li><strong>Something to touch</strong><span>Numbers you can drag, and gentle vibrations when you answer.</span></li>
+<li><strong>Every lesson</strong><span>All 74 lessons animated, with 30 drag-to-explore moments.</span></li>
+<li class="now"><strong>A real voice</strong><span>One narrator recorded for every lesson.</span></li>
+</ol>
+</section>
+
+<section class="bk-sec" id="brokie-courses">
 <p class="ap-label">Courses</p>
 <h2>From a first budget to valuing a company.</h2>
-<p>Five courses are live, ordered so that each leans on the last; Economics &amp; Central Banks is marked intermediate. Five more are planned and will arrive in updates, starting with Wealth &amp; Portfolio Management.</p>
-<div class="ap-table-scroll" role="region" aria-label="Brokie courses" tabindex="0">
-<table class="ap-report-table bk-table bk-table-num">
-<thead><tr><th scope="col">Course</th><th scope="col">Covers</th><th scope="col">Lessons</th></tr></thead>
-<tbody>
-<tr><td>Basic Finance</td><td>Budgeting, saving, debt, credit, inflation, interest, first steps in investing</td><td>21</td></tr>
-<tr><td>Corporate Finance</td><td>The three financial statements and the language of business finance</td><td>15</td></tr>
-<tr><td>Valuation &amp; Financial Modelling</td><td>Discounting, DCF, WACC, multiples, enterprise value, scenarios</td><td>11</td></tr>
-<tr><td>Capital Markets &amp; Securities</td><td>Stocks, fixed income and derivatives</td><td>21</td></tr>
-<tr><td>Economics &amp; Central Banks</td><td>Inflation, interest rates, the business cycle, central banks</td><td>6</td></tr>
-<tr class="ap-report-total"><td>Live</td><td></td><td>74</td></tr>
-<tr class="bk-soon"><td>Wealth &amp; Portfolio Management</td><td>Next course</td><td>Planned</td></tr>
-<tr class="bk-soon"><td>Investment Banking</td><td></td><td>Planned</td></tr>
-<tr class="bk-soon"><td>Private Equity &amp; Venture Capital</td><td></td><td>Planned</td></tr>
-<tr class="bk-soon"><td>Credit</td><td></td><td>Planned</td></tr>
-<tr class="bk-soon"><td>Fintech</td><td></td><td>Planned</td></tr>
-</tbody>
-</table>
+<p>Each dot is a lesson. Five courses are live, and five more are on the way.</p>
+<div class="bk-courses">
+<div class="bk-course"><h3>Basic Finance</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><strong>21 lessons</strong> · budgeting, debt, inflation, interest</p></div>
+<div class="bk-course"><h3>Corporate Finance</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><strong>15 lessons</strong> · reading a company’s accounts</p></div>
+<div class="bk-course"><h3>Valuation &amp; Financial Modelling</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><strong>11 lessons</strong> · what a business is worth</p></div>
+<div class="bk-course"><h3>Capital Markets &amp; Securities</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><strong>21 lessons</strong> · shares, bonds, options</p></div>
+<div class="bk-course"><h3>Economics &amp; Central Banks</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p><strong>6 lessons</strong> · rates, inflation, the cycle</p></div>
+<div class="bk-course soon"><h3>Wealth &amp; Portfolio Management</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Next</p></div>
+<div class="bk-course soon"><h3>Investment Banking</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Planned</p></div>
+<div class="bk-course soon"><h3>Private Equity &amp; Venture Capital</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Planned</p></div>
+<div class="bk-course soon"><h3>Credit</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Planned</p></div>
+<div class="bk-course soon"><h3>Fintech</h3><div class="bk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Planned</p></div>
 </div>
 </section>
 
-<section class="ap-report-section" id="brokie-iterations">
-<p class="ap-label">How the lessons changed</p>
-<h2>The first version was a textbook on a phone.</h2>
-<p>The first build taught each lesson as an explainer card, a worked example and five questions. It worked, but testing on my own phone and with friends gave a clear verdict: the lessons were a block of text, no better than a textbook or a slide deck. Most of the beta period went into replacing that format.</p>
-<div class="ap-table-scroll" role="region" aria-label="Lesson format by build" tabindex="0">
-<table class="ap-report-table bk-table">
-<thead><tr><th scope="col">Build</th><th scope="col">Lesson format</th><th scope="col">What prompted it</th></tr></thead>
-<tbody>
-<tr><td>0.1</td><td>Text card, worked example, five questions; five courses with exams and certificates.</td><td>The first complete build.</td></tr>
-<tr><td>0.2</td><td>Animated story lessons for the first module, with Watch and Read modes, drag-to-explore visuals and haptics.</td><td>Tester feedback on the text cards. Read mode is for the tube without headphones.</td></tr>
-<tr><td>0.2.4</td><td>US dollars everywhere; the currency setting removed.</td><td>A worldwide audience, and the cost of narrating every line in several currencies.</td></tr>
-<tr><td>0.3</td><td>All 74 lessons animated, with 30 “Your turn” scenes and six new kinds of visual.</td><td>The format worked for one module, so it was rolled out to every live course.</td></tr>
-<tr><td>0.3.1</td><td>Recorded narration in one voice for every lesson, bundled in the app.</td><td>The placeholder voices were not good enough; one voice kept recording a one-off cost.</td></tr>
-<tr><td>1.0.1</td><td>Optional heart refills as in-app purchases.</td><td>Keep every lesson free while giving the app a way to earn.</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-
-<section class="ap-report-section" id="brokie-build">
-<p class="ap-label">How it is built</p>
-<h2>One HTML file, wrapped as a native app.</h2>
-<p>The whole app is a single editable HTML and JavaScript source. A build script stamps the version number into the source, Xcode and the package file, splits the app into its web bundle and copies it into a Capacitor iOS project, which Xcode signs and uploads.</p>
-<p>A small native bridge handles what a web page cannot: progress mirrored to iOS storage, a daily reminder as a local notification, the share sheet for certificates, the status bar following light and dark mode, haptics, and StoreKit for the heart refills. Fonts and narration are bundled, so the app makes no network requests and its App Store privacy label reads Data Not Collected.</p>
-<dl class="ap-report-data">
-<div><dt>Front end</dt><dd>HTML, CSS, JavaScript</dd></div>
-<div><dt>Native shell</dt><dd>Capacitor 6 · Xcode</dd></div>
-<div><dt>Narration</dt><dd>Recorded text-to-speech, timed per word</dd></div>
-<div><dt>Distribution</dt><dd>TestFlight beta · App Store</dd></div>
-</dl>
-</section>
-
-<section aria-labelledby="brokie-lessons-heading" class="ap-report-section" id="brokie-lessons">
-<p class="ap-label">Decisions and lessons</p>
+<section aria-labelledby="brokie-lessons-heading" class="bk-sec" id="brokie-lessons">
+<p class="ap-label">What I learned</p>
 <h2 id="brokie-lessons-heading">Simpler was not the fix.</h2>
 <dl class="ap-lessons">
-<div><dt>Decision</dt><dd>When the first build felt too complicated, a stripped-back version with lessons only was tried and rejected as too basic. The modules and course structure stayed; the lesson format was what changed.</dd></div>
-<div><dt>Lesson</dt><dd>Accurate content was not enough. Text that would pass in a lecture hall felt like homework on a phone; it needed movement, something to touch and a way to listen.</dd></div>
-<div><dt>Decision</dt><dd>Dollars only. A currency setting was built and then removed: it multiplied the narration and added little for the learner.</dd></div>
-<div><dt>Decision</dt><dd>Free to learn. Every lesson, exam and certificate is free; the only purchase is an optional heart refill. No ads and no account.</dd></div>
-<div><dt>Next</dt><dd>Release 1.0.1 on the App Store, then launch Wealth &amp; Portfolio Management as the next course and bring the app to Android.</dd></div>
+<div><dt>Keep the depth</dt><dd>When the app felt too complicated, a stripped-back version was tried and felt too basic. The courses stayed; the way lessons are taught changed.</dd></div>
+<div><dt>Learning by doing</dt><dd>Correct content was not enough. Testers wanted lessons that move, something to touch and a way to listen.</dd></div>
+<div><dt>One currency</dt><dd>Every example is in dollars, so a lesson reads the same wherever you are.</dd></div>
+<div><dt>Free to learn</dt><dd>Every lesson, exam and certificate is free, with no ads and no account.</dd></div>
+<div><dt>Next</dt><dd>The App Store release, then Wealth &amp; Portfolio Management, then Android.</dd></div>
 </dl>
 </section>
 
@@ -338,7 +480,6 @@
 <a class="ap-text-link" href="/"><span aria-hidden="true" class="ap-glyph ap-glyph-back">←</span>Home</a>
 <a class="ap-text-link" href="/finance/ferrari">Next: Ferrari: where scarcity drives value<span aria-hidden="true" class="ap-glyph">→</span></a>
 </nav>
-</div>
 </article>
   </main>
   <footer class="ap-footer">
