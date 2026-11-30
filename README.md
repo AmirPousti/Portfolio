@@ -13,7 +13,8 @@ This is a static site with no build step. Vercel serves the files in this reposi
 | `index.html` | Home page |
 | `finance/`, `engineering/` | Project listing pages and the three project pages |
 | `notes/` | Three short research notes (linked from the home page) |
-| `brokie/` | Brokie project page (indexed; not linked from the home page yet), with an in-browser lesson demo. When the app is live, paste the App Store link into `APP_STORE_URL` in the page script and the "coming soon" button becomes a link. `brokie/privacy-policy` and `brokie/support` stay noindex |
+| `apps/` | Apps tab (in the site navigation): lists Brokie |
+| `brokie/` | Brokie case study (also linked from the Finance page). `brokie/img/` holds real app screenshots. `brokie/try/` is the real app build (from the Brokie 1.0.1 `app/www` folder) running one lesson, Basic Finance lesson 3, inside the page; `demo.js` locks it to that lesson and saves nothing. To refresh it after an app update, copy the new `app.js` and `fonts/` over, keeping `index.html` (its two small edits are marked) and `demo.js`. When the app is live, paste the App Store link into `APP_STORE_URL` in the page script. `brokie/privacy-policy`, `brokie/support` and `brokie/try` stay noindex |
 | `nard/` | Nard app privacy policy and support (unlisted, noindex) |
 | `cv/`, `contact/`, `privacy/`, `404.html` | Utility pages |
 | `assets/site.css` | The one stylesheet, including dark mode |

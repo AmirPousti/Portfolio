@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <title>Brokie: a finance-learning app – Amir Pousti</title>
-  <meta name="description" content="Brokie, an iPhone app that teaches finance at master's depth in three-minute animated lessons. How it was designed and built, with a lesson you can try in the browser.">
+  <meta name="description" content="Brokie, an iPhone app I designed and built that teaches finance at master's depth in three-minute animated lessons. Try a real lesson in the browser.">
   <link rel="canonical" href="https://www.amirpousti.com/brokie">
   <link rel="icon" href="/favicon.ico?v=393a34c421" sizes="16x16 32x32 48x48" type="image/x-icon">
   <link rel="icon" href="/assets/favicon.svg?v=393a34c421" sizes="any" type="image/svg+xml">
@@ -34,7 +34,7 @@
   <meta content="Amir Pousti – Finance and engineering · London" name="twitter:image:alt"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Amir Pousti","url":"https://www.amirpousti.com/","email":"mailto:amir@amirpousti.com","jobTitle":"Finance and engineering graduate","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Queen Mary University of London"},{"@type":"CollegeOrUniversity","name":"University College London"}],"sameAs":["https://www.linkedin.com/in/amirpousti"]}</script>
   <style>
-    /* Brokie page only. Monochrome like the rest of the site; blue (and red for a wrong answer) only inside the app screens. */
+    /* Brokie page only. Site style outside the phones; inside every phone is the real app (screenshots, and the live lesson). */
     .bk-sec { margin-top: var(--section); }
     .bk-sec > h2 { max-width: 22ch; }
     .bk-sec > p { max-width: 62ch; }
@@ -42,43 +42,16 @@
     @media (min-width: 900px) { .bk-split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); } }
     .bk-split p + p { margin-top: var(--s-4); }
 
-    /* Small static phones */
-    .bk-mini { flex: none; width: 214px; height: 446px; border-radius: 36px; padding: 7px; background: #121212; box-shadow: 0 0 0 1px var(--rule), 0 24px 48px -28px rgba(0,0,0,.45); }
-    .bk-mini .sc { position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: var(--paper); color: var(--text); padding: 40px 14px 14px; font-size: 11px; line-height: 1.35; display: flex; flex-direction: column; gap: 9px; }
-    .bk-mini .sc::before { content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 62px; height: 18px; border-radius: 12px; background: #121212; }
-    .bk-mini .t { font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
-    .bk-mini .k { font-size: 9.5px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
-    .bk-mini .cap { font-size: 14px; font-weight: 600; letter-spacing: -.015em; line-height: 1.22; color: var(--ink); }
-    .bk-mini .cap b { font-weight: 600; color: var(--blue); }
-    .bk-mini .seg { display: flex; padding: 2px; border-radius: 7px; background: var(--plate); font-size: 10px; font-weight: 500; }
-    .bk-mini .seg span { flex: 1; text-align: center; padding: 4px 0; border-radius: 5px; color: var(--muted); }
-    .bk-mini .seg span:first-child { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); }
-    .bk-mini .top { display: flex; align-items: center; gap: 8px; color: var(--muted); }
-    .bk-mini .top i { flex: 1; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--ink) var(--p, 50%), var(--plate-2) var(--p, 50%)); }
-    .bk-mini .top em { font-style: normal; color: var(--red); font-weight: 600; font-size: 10px; }
-    .bk-mini .bars { flex: 1; display: flex; align-items: flex-end; gap: 5px; border: 1px solid var(--rule); border-radius: 10px; padding: 14px 8px 8px; }
-    .bk-mini .bars i { flex: 1; background: var(--ap-chart-ink); border-radius: 3px 3px 1px 1px; }
-    .bk-mini .bars i.hi { background: var(--blue); }
-    .bk-mini .btn { margin-top: auto; height: 32px; border-radius: 8px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 11px; font-weight: 500; }
-    .bk-mini .row { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; padding: 8px 0; border-bottom: 1px solid var(--rule-soft); }
-    .bk-mini .row strong { font-weight: 500; color: var(--ink); font-size: 11.5px; }
-    .bk-mini .row span { color: var(--muted); font-size: 10px; text-align: right; }
-    .bk-mini .row i { grid-column: 1 / -1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--p), var(--plate-2) var(--p)); }
-    .bk-mini .row.soon strong { color: var(--muted); }
-    .bk-mini .opt { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--ink); }
-    .bk-mini .opt.ok { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); color: var(--blue); }
-    .bk-mini .fb { background: var(--plate); border-radius: 8px; padding: 9px 10px; font-size: 10.5px; }
-    .bk-mini .fb strong { display: block; color: var(--blue); font-size: 12px; font-weight: 600; }
-    .bk-mini .lines { display: flex; flex-direction: column; gap: 5px; }
-    .bk-mini .lines i { height: 5px; border-radius: 3px; background: var(--plate-2); }
-    .bk-mini .box { border: 1px solid var(--rule); border-radius: 8px; padding: 9px; display: flex; flex-direction: column; gap: 5px; }
-
-    /* Hero gallery */
-    .bk-gallery { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 3vw, 40px); background: var(--plate); border-radius: var(--radius); padding: clamp(28px, 5vw, 56px) clamp(16px, 3vw, 40px); overflow-x: auto; scroll-snap-type: x mandatory; }
-    .bk-gallery figure { margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .bk-gallery figcaption, .bk-ba figcaption { font-size: .875rem; color: var(--muted); text-align: center; }
-    .bk-gallery figure:nth-child(2) .bk-mini { transform: translateY(-14px); }
-    @media (max-width: 760px) { .bk-gallery { justify-content: flex-start; } .bk-gallery figure:nth-child(2) .bk-mini { transform: none; } }
+    /* A phone with a real app screenshot inside. --w sets the width. */
+    .bk-ph { --w: 220px; flex: none; position: relative; width: var(--w); padding: calc(var(--w) * .031); border-radius: calc(var(--w) * .138); background: #101513; box-shadow: inset 0 0 0 2px #2A3230, 0 28px 56px -30px rgba(0,0,0,.5); }
+    .bk-ph::before { content: ""; position: absolute; left: 50%; top: calc(var(--w) * .056); width: calc(var(--w) * .3); height: calc(var(--w) * .087); transform: translateX(-50%); border-radius: 99px; background: #000; z-index: 1; }
+    .bk-ph img { display: block; width: 100%; height: auto; aspect-ratio: 1206 / 2622; border-radius: calc(var(--w) * .108); }
+    .bk-shots { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 3vw, 40px); background: var(--plate); border-radius: var(--radius); padding: clamp(28px, 5vw, 56px) clamp(16px, 3vw, 40px); overflow-x: auto; scroll-snap-type: x mandatory; }
+    .bk-shots figure { margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .bk-shots figcaption { font-size: .875rem; color: var(--muted); text-align: center; }
+    .bk-shots figure:nth-child(2) .bk-ph { transform: translateY(-14px); }
+    @media (max-width: 760px) { .bk-shots { justify-content: flex-start; } .bk-shots figure:nth-child(2) .bk-ph { transform: none; } }
+    .bk-shots .arrow { font-size: 1.75rem; color: var(--muted); }
 
     /* Jargon cloud */
     .bk-cloud { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: clamp(20px, 3vw, 36px); background: var(--plate); border-radius: var(--radius); }
@@ -87,106 +60,28 @@
 
     /* How a lesson works */
     .bk-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--s-5); margin-top: var(--s-7); }
-    @media (min-width: 640px) { .bk-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 560px) { .bk-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1000px) { .bk-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .bk-step .bk-frame { background: var(--plate); border-radius: var(--radius); padding: 24px 0 0; height: 330px; overflow: hidden; display: flex; justify-content: center; }
+    .bk-step .bk-ph { --w: 190px; }
     .bk-step h3 { font-size: 1.125rem; letter-spacing: -.015em; margin-top: var(--s-4); }
     .bk-step p { color: var(--muted); font-size: .9375rem; margin-top: 4px; }
     .bk-step .n { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
-    .bk-illu { height: 168px; background: var(--plate); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-    .bk-illu .ln { height: 7px; border-radius: 4px; background: var(--plate-2); }
-    .bk-illu .ln.d { background: var(--ink); }
-    .bk-illu .ln.b { background: var(--blue); }
-    .bk-illu .wave { display: flex; align-items: center; gap: 3px; height: 26px; margin-top: 8px; }
-    .bk-illu .wave i { width: 3px; border-radius: 2px; background: var(--ink); }
-    .bk-illu .play { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; margin-right: 8px; }
-    .bk-illu .play::after { content: ""; border-left: 8px solid var(--paper); border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
-    .bk-illu .pill { align-self: flex-start; margin-top: 6px; font-size: .75rem; padding: 5px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); }
-    .bk-illu .cols { flex: 1; display: flex; align-items: flex-end; gap: 6px; }
-    .bk-illu .cols i { flex: 1; background: var(--ap-chart-ink); border-radius: 3px 3px 1px 1px; }
-    .bk-illu .cols i.hi { background: var(--blue); }
-    .bk-illu .track { position: relative; height: 2px; background: var(--rule); margin: 12px 0 4px; }
-    .bk-illu .track::before { content: ""; position: absolute; left: 0; width: 58%; height: 2px; background: var(--ink); }
-    .bk-illu .track::after { content: ""; position: absolute; left: 58%; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); border: 3px solid var(--plate); box-shadow: 0 0 0 1px var(--ink); transform: translate(-50%, -50%); }
-    .bk-illu .op { height: 26px; border-radius: 7px; border: 1px solid var(--rule); background: var(--paper); display: flex; align-items: center; padding: 0 10px; }
-    .bk-illu .op i { height: 5px; width: 55%; border-radius: 3px; background: var(--plate-2); }
-    .bk-illu .op.ok { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); justify-content: space-between; }
-    .bk-illu .op.ok i { background: var(--blue); opacity: .5; }
-    .bk-illu .op.ok::after { content: "✓"; color: var(--blue); font-size: 13px; font-weight: 600; }
 
-    /* Playable lesson */
+    /* The live lesson: the app itself, running in a phone */
     .bk-try { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); margin-top: var(--s-6); align-items: center; }
-    @media (min-width: 900px) { .bk-try { grid-template-columns: 340px minmax(0, 1fr); gap: var(--s-8); } }
-    .bk-device { width: 100%; max-width: 340px; margin: 0 auto; }
-    .bk-phone { position: relative; height: 700px; border-radius: 48px; padding: 10px; background: #121212; box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -36px rgba(0,0,0,.45); }
-    .bk-screen { position: relative; height: 100%; border-radius: 39px; overflow: hidden; background: var(--paper); color: var(--text); display: flex; flex-direction: column; font-size: 15px; line-height: 1.4; }
-    .bk-island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 88px; height: 26px; border-radius: 20px; background: #121212; }
-    .bk-status { display: flex; justify-content: space-between; padding: 14px 26px 0; height: 44px; font-size: 13px; font-weight: 600; color: var(--ink); }
-    .bk-top { display: flex; align-items: center; gap: 12px; padding: 6px 18px 0; }
-    .bk-top button { all: unset; cursor: pointer; color: var(--muted); font-size: 22px; line-height: 1; width: 22px; text-align: center; }
-    .bk-top button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-    .bk-bar { flex: 1; height: 6px; border-radius: 6px; background: var(--plate-2); overflow: hidden; }
-    .bk-bar i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 6px; transition: width .5s var(--ease); }
-    .bk-hearts { font-size: 13px; font-weight: 600; color: var(--red); font-variant-numeric: tabular-nums; min-width: 28px; text-align: right; }
-    .bk-mode { display: flex; margin: 14px 18px 0; padding: 3px; border-radius: 9px; background: var(--plate); }
-    .bk-mode button { all: unset; flex: 1; text-align: center; padding: 6px 0; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; }
-    .bk-mode button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); }
-    .bk-mode button:focus-visible { outline: 2px solid var(--focus); }
-    .bk-body { flex: 1; display: flex; flex-direction: column; padding: 16px 18px 0; min-height: 0; }
-    .bk-chip { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
-    .bk-text { margin: 6px 0 12px; font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; color: var(--ink); min-height: 5em; }
-    .bk-text .w { opacity: .18; transition: opacity .2s; }
-    .bk-text .w.on { opacity: 1; }
-    .bk-text b { font-weight: 600; color: var(--blue); }
-    .bk-chart { position: relative; flex: 1; min-height: 140px; border: 1px solid var(--rule); border-radius: 14px; padding: 30px 12px 28px; display: flex; align-items: flex-end; gap: 7px; }
-    .bk-chart .bk-cap { position: absolute; top: 9px; left: 12px; font-size: 11px; color: var(--muted); }
-    .bk-col { flex: 1; height: 100%; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-    .bk-col i { display: block; width: 100%; border-radius: 4px 4px 2px 2px; background: var(--plate-2); height: 0; transition: height .7s var(--ease), background-color .4s; }
-    .bk-col i.ink { background: var(--ap-chart-ink); }
-    .bk-col i.hi { background: var(--blue); }
-    .bk-col em { font-style: normal; font-size: 10.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s; white-space: nowrap; }
-    .bk-col em.on { opacity: 1; }
-    .bk-col small { position: absolute; bottom: -20px; font-size: 10px; color: var(--muted); white-space: nowrap; }
-    .bk-turn { margin-top: 10px; display: none; font-size: 13px; }
-    .bk-turn.on { display: block; }
-    .bk-turn > div { display: flex; justify-content: space-between; }
-    .bk-turn strong { font-variant-numeric: tabular-nums; color: var(--ink); }
-    .bk-turn .bk-pv strong { color: var(--blue); font-size: 15px; }
-    .bk-quiz { display: none; flex-direction: column; gap: 8px; margin-top: 2px; }
-    .bk-quiz.on { display: flex; }
-    .bk-quiz button { all: unset; box-sizing: border-box; cursor: pointer; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--rule); font-size: 15px; color: var(--ink); }
-    .bk-quiz button:hover { background: var(--plate); }
-    .bk-quiz button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-    .bk-quiz button[aria-checked="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-    .bk-quiz button.right { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); color: var(--blue); }
-    .bk-quiz button.wrong { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); color: var(--red); }
-    .bk-feedback { font-size: 13.5px; line-height: 1.45; color: var(--text); margin: 4px 0 0; }
-    .bk-feedback strong { display: block; font-size: 15px; }
-    .bk-feedback.ok strong { color: var(--blue); }
-    .bk-feedback.no strong { color: var(--red); }
-    .bk-done { display: none; flex: 1; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; }
-    .bk-done.on { display: flex; }
-    .bk-done strong { font-size: 30px; letter-spacing: -.03em; font-weight: 600; color: var(--ink); line-height: 1.1; }
-    .bk-done span { color: var(--muted); font-size: 14px; }
-    .bk-foot { display: flex; gap: 8px; padding: 14px 18px 22px; }
-    .bk-foot button { all: unset; box-sizing: border-box; cursor: pointer; text-align: center; min-height: 44px; border-radius: 10px; font-size: 15px; font-weight: 500; display: grid; place-items: center; }
-    .bk-foot button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-    .bk-foot .bk-back { width: 52px; border: 1px solid var(--rule); color: var(--ink); }
-    .bk-foot .bk-next { flex: 1; background: var(--ink); color: var(--paper); }
-    .bk-foot .bk-next[disabled] { opacity: .35; cursor: default; }
-    .bk-device figcaption { margin-top: var(--s-4); font-size: .875rem; color: var(--muted); text-align: center; }
+    @media (min-width: 900px) { .bk-try { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); } }
+    .bk-app { --s: .85; width: calc(390px * var(--s)); height: calc(844px * var(--s)); margin: 0 auto; }
+    .bk-app-in { width: 390px; height: 844px; transform: scale(var(--s)); transform-origin: 0 0; position: relative; border-radius: 54px; background: #101513; padding: 12px; box-shadow: inset 0 0 0 2px #2A3230, 0 40px 90px -40px rgba(0,0,0,.5); }
+    .bk-app-in::before { content: ""; position: absolute; left: 50%; top: 22px; width: 120px; height: 34px; transform: translateX(-50%); border-radius: 20px; background: #000; z-index: 2; pointer-events: none; }
+    .bk-app-in iframe { display: block; width: 366px; height: 820px; border: 0; border-radius: 42px; background: #F8F9F3; }
+    @media (prefers-color-scheme: dark) { .bk-app-in iframe { background: #121917; } }
     .bk-notes { margin: 0; }
     .bk-notes > div { padding: 16px 0; border-top: 1px solid var(--rule-soft); display: grid; gap: 4px var(--s-6); }
-    @media (min-width: 720px) { .bk-notes > div { grid-template-columns: 110px minmax(0, 1fr); } }
+    @media (min-width: 720px) { .bk-notes > div { grid-template-columns: 120px minmax(0, 1fr); } }
     .bk-notes dt { font-size: .875rem; font-weight: 500; color: var(--muted); }
     .bk-notes dd { margin: 0; }
     .bk-notes + .ap-explorer-note { margin-top: var(--s-5); }
-
-    /* Before and after */
-    .bk-ba { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 4vw, 48px); background: var(--plate); border-radius: var(--radius); padding: clamp(28px, 5vw, 48px) 16px; flex-wrap: wrap; }
-    .bk-ba figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .bk-ba .arrow { font-size: 1.75rem; color: var(--muted); }
-    @media (max-width: 560px) { .bk-ba .arrow { transform: rotate(90deg); } }
-    .bk-ba figure:first-child .bk-mini { opacity: .9; }
 
     /* Timeline */
     .bk-time { list-style: none; padding: 0; margin: var(--s-7) 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -213,7 +108,6 @@
     .bk-course.soon .bk-dots i { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
     .bk-course p { font-size: .875rem; color: var(--muted); }
     .bk-course p strong { color: var(--ink); font-weight: 500; }
-    @media (prefers-reduced-motion: reduce) { .bk-bar i, .bk-col i, .bk-text .w { transition: none; } }
   </style>
 </head>
 <body class="page-brokie">
@@ -232,18 +126,18 @@
   <p class="sr-only" id="analytics-status" role="status"></p>
   <header class="ap-header" id="site-header">
     <a class="ap-wordmark" href="/" aria-label="Amir Pousti – home"><span class="ap-wordmark-full">Amir Pousti</span><span class="ap-wordmark-short" aria-hidden="true">AP</span></a>
-    <nav class="ap-nav" aria-label="Portfolio navigation"><a href="/finance">Finance</a><a href="/engineering">Engineering</a><a href="/cv">CV</a><a href="/contact">Contact</a></nav>
+    <nav class="ap-nav" aria-label="Portfolio navigation"><a href="/finance">Finance</a><a href="/engineering">Engineering</a><a href="/apps" aria-current="true">Apps</a><a href="/cv">CV</a><a href="/contact">Contact</a></nav>
   </header>
   <main id="main" tabindex="-1">
 <article class="ap-page">
-<nav aria-label="Breadcrumb" class="ap-breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Brokie</span></nav>
+<nav aria-label="Breadcrumb" class="ap-breadcrumb"><a href="/apps">Apps</a><span aria-hidden="true">/</span><span>Brokie</span></nav>
 <header class="ap-case-hero">
 <div>
-<p class="ap-eyebrow">iPhone app · Co-founder · 2026</p>
+<p class="ap-eyebrow">iPhone app · Designed and built · 2026</p>
 <h1>Brokie: a master’s in finance, three minutes a day</h1>
 <p class="ap-deck">A game-like app that turns the ideas from a finance degree into short animated lessons anyone can follow.</p>
 <div aria-label="Project details" class="ap-case-meta">
-<div><span>Role</span><strong>Co-founder</strong></div>
+<div><span>Role</span><strong>Designed and built</strong></div>
 <div><span>Platform</span><strong>iPhone</strong></div>
 <div><span>Lessons</span><strong>74 across 5 courses</strong></div>
 <div><span>Status</span><strong>Coming to the App Store</strong></div>
@@ -255,44 +149,10 @@
 </div>
 </header>
 
-<div class="bk-gallery" role="img" aria-label="Three Brokie screens: the course list, an animated lesson and a question answered correctly">
-<figure aria-hidden="true">
-<div class="bk-mini"><div class="sc">
-<span class="k">Your courses</span>
-<span class="t">Courses</span>
-<div class="row"><strong>Basic Finance</strong><span>Passed ✓</span><i style="--p:100%"></i></div>
-<div class="row"><strong>Corporate Finance</strong><span>9 / 15</span><i style="--p:60%"></i></div>
-<div class="row"><strong>Valuation</strong><span>3 / 11</span><i style="--p:27%"></i></div>
-<div class="row"><strong>Capital Markets</strong><span>2 / 21</span><i style="--p:10%"></i></div>
-<div class="row"><strong>Economics</strong><span>0 / 6</span><i style="--p:0%"></i></div>
-<div class="row soon"><strong>Wealth Management</strong><span>Soon</span></div>
-</div></div>
-<figcaption>Five courses</figcaption>
-</figure>
-<figure aria-hidden="true">
-<div class="bk-mini"><div class="sc">
-<div class="top"><span>×</span><i style="--p:55%"></i><em>♥ 5</em></div>
-<div class="seg"><span>Watch</span><span>Read</span></div>
-<span class="k">Valuation · Step 3</span>
-<p class="cap">$1,000 in five years is worth about <b>$681</b> today.</p>
-<div class="bars"><i class="hi" style="height:58%"></i><i style="height:63%"></i><i style="height:68%"></i><i style="height:73%"></i><i style="height:79%"></i><i style="height:86%"></i></div>
-<div class="btn">Pause</div>
-</div></div>
-<figcaption>Animated lessons</figcaption>
-</figure>
-<figure aria-hidden="true">
-<div class="bk-mini"><div class="sc">
-<div class="top"><span>×</span><i style="--p:90%"></i><em>♥ 4</em></div>
-<span class="k">Question</span>
-<p class="cap">Inflation is 3% and your pay rise is 3%. Your buying power:</p>
-<div class="opt">Went up</div>
-<div class="opt ok">Stayed the same</div>
-<div class="opt">Went down</div>
-<div class="fb"><strong>Correct.</strong>Prices rose exactly as fast as your pay.</div>
-<div class="btn">Continue</div>
-</div></div>
-<figcaption>Questions after every lesson</figcaption>
-</figure>
+<div class="bk-shots">
+<figure><div class="bk-ph"><img src="/brokie/img/courses.jpg" width="480" height="1044" alt="Brokie's Courses screen: Basic Finance certified, Corporate Finance and Capital Markets in progress, more courses to explore" decoding="async"></div><figcaption>Your courses</figcaption></figure>
+<figure><div class="bk-ph"><img src="/brokie/img/options.jpg" width="480" height="1044" alt="An animated lesson in Capital Markets: if the share rises, a call option's gain, premium and net profit" decoding="async"></div><figcaption>Animated lessons</figcaption></figure>
+<figure><div class="bk-ph"><img src="/brokie/img/certificate.jpg" width="480" height="1044" alt="A shareable Basic Finance certificate with the Brokie piggy-bank mascot" decoding="async"></div><figcaption>A certificate for every course</figcaption></figure>
 </div>
 
 <section class="bk-sec bk-split" id="brokie-problem">
@@ -314,94 +174,33 @@
 <p class="ap-label">How a lesson works</p>
 <h2>Watch it, read it, try it, prove it.</h2>
 <div class="bk-steps">
-<div class="bk-step">
-<div class="bk-illu" aria-hidden="true">
-<div class="ln d" style="width:92%"></div><div class="ln d" style="width:70%"></div><div class="ln" style="width:84%"></div>
-<div class="wave"><span class="play"></span><i style="height:30%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:25%"></i></div>
-</div>
-<h3><span class="n">1</span>Watch</h3>
-<p>Each line is narrated while a chart builds on screen, so there is always something to look at.</p>
-</div>
-<div class="bk-step">
-<div class="bk-illu" aria-hidden="true">
-<div class="ln d" style="width:96%"></div><div class="ln d" style="width:88%"></div><div class="ln d" style="width:93%"></div><div class="ln d" style="width:60%"></div>
-<span class="pill">Continue</span>
-</div>
-<h3><span class="n">2</span>Read</h3>
-<p>The same lesson in silence, for a busy train without headphones.</p>
-</div>
-<div class="bk-step">
-<div class="bk-illu" aria-hidden="true">
-<div class="cols"><i class="hi" style="height:48%"></i><i style="height:56%"></i><i style="height:64%"></i><i style="height:73%"></i><i style="height:85%"></i></div>
-<div class="track"></div>
-</div>
-<h3><span class="n">3</span>Your turn</h3>
-<p>The lesson stops and hands you the number. Drag it and watch the answer move.</p>
-</div>
-<div class="bk-step">
-<div class="bk-illu" aria-hidden="true">
-<div class="op"><i></i></div><div class="op ok"><i></i></div><div class="op"><i></i></div>
-</div>
-<h3><span class="n">4</span>Prove it</h3>
-<p>Questions after every lesson, and an exam to finish each course. Pass and you earn a certificate.</p>
-</div>
+<div class="bk-step"><div class="bk-frame"><div class="bk-ph"><img src="/brokie/img/watch.jpg" width="480" height="1044" alt="Watch mode: simple versus compound interest racing over 30 years" loading="lazy" decoding="async"></div></div>
+<h3><span class="n">1</span>Watch</h3><p>Each line is narrated while the picture builds on screen, so there is always something to look at.</p></div>
+<div class="bk-step"><div class="bk-frame"><div class="bk-ph"><img src="/brokie/img/read.jpg" width="480" height="1044" alt="Read mode: a café's year in cash, read in silence" loading="lazy" decoding="async"></div></div>
+<h3><span class="n">2</span>Read</h3><p>The same lesson in silence, for a busy train without headphones.</p></div>
+<div class="bk-step"><div class="bk-frame"><div class="bk-ph"><img src="/brokie/img/your-turn.jpg" width="480" height="1044" alt="Your turn: sliders for years and rate, with simple and compound interest pulling apart" loading="lazy" decoding="async"></div></div>
+<h3><span class="n">3</span>Your turn</h3><p>The lesson stops and hands you the numbers. Drag them and watch the answer move.</p></div>
+<div class="bk-step"><div class="bk-frame"><div class="bk-ph"><img src="/brokie/img/question.jpg" width="480" height="1044" alt="A multiple-choice question answered correctly, with the piggy-bank mascot saying Smart money move" loading="lazy" decoding="async"></div></div>
+<h3><span class="n">4</span>Prove it</h3><p>Questions after every lesson, and an exam to finish each course. Pass and you earn a certificate.</p></div>
 </div>
 </section>
 
 <section aria-labelledby="try-heading" class="ap-explorer" id="try">
 <div class="ap-explorer-heading">
-<div><p class="ap-eyebrow">Try a lesson</p><h2 id="try-heading">Why $1,000 later is worth less now.</h2></div>
-<p class="ap-label">From Valuation &amp; Financial Modelling</p>
+<div><p class="ap-eyebrow">Try a lesson</p><h2 id="try-heading">Simple vs compound interest.</h2></div>
+<p class="ap-label">Basic Finance · Lesson 3</p>
 </div>
-<p class="ap-explorer-intro">Press play, or switch to Read. The lesson stops for you to drag the rate and to answer a question.</p>
+<p class="ap-explorer-intro">This is the real app, running in your browser: one full lesson from the first course. Turn your sound on to hear the narrator.</p>
 <div class="bk-try">
-<figure class="bk-device">
-<div class="bk-phone">
-<div class="bk-screen" id="bk">
-<div class="bk-island" aria-hidden="true"></div>
-<div class="bk-status" aria-hidden="true"><span>9:41</span><span>•••</span></div>
-<div class="bk-top">
-<button type="button" id="bk-restart" aria-label="Restart lesson">×</button>
-<div class="bk-bar" aria-hidden="true"><i id="bk-bar"></i></div>
-<span class="bk-hearts" id="bk-hearts" aria-label="5 hearts">♥ 5</span>
-</div>
-<div class="bk-mode" role="group" aria-label="Lesson mode">
-<button type="button" aria-pressed="true" data-mode="watch">Watch</button>
-<button type="button" aria-pressed="false" data-mode="read">Read</button>
-</div>
-<div class="bk-body">
-<span class="bk-chip" id="bk-chip">Step 1 of 6</span>
-<p class="bk-text" id="bk-text" aria-live="polite"></p>
-<div class="bk-chart" id="bk-chart" aria-hidden="true"><span class="bk-cap" id="bk-cap"></span></div>
-<div class="bk-turn" id="bk-turn">
-<div><label for="bk-rate">Discount rate</label><strong id="bk-rate-out">8%</strong></div>
-<input type="range" id="bk-rate" min="0" max="15" step="1" value="8">
-<div class="bk-pv"><span>$1,000 in year 5 is worth today</span><strong id="bk-pv">$681</strong></div>
-</div>
-<div class="bk-quiz" id="bk-quiz" role="radiogroup" aria-label="Answer">
-<button type="button" role="radio" aria-checked="false" data-v="rises">It rises</button>
-<button type="button" role="radio" aria-checked="false" data-v="falls">It falls</button>
-<button type="button" role="radio" aria-checked="false" data-v="same">It stays the same</button>
-<p class="bk-feedback" id="bk-feedback" role="status"></p>
-</div>
-<div class="bk-done" id="bk-done"><strong>Lesson complete.</strong><span>Discounting cash flows · 6 steps</span></div>
-</div>
-<div class="bk-foot">
-<button type="button" class="bk-back" id="bk-back" aria-label="Previous step">←</button>
-<button type="button" class="bk-next" id="bk-next">Play</button>
-</div>
-</div>
-</div>
-<figcaption>In the app, a narrator reads every line.</figcaption>
-</figure>
+<div class="bk-app" id="bk-app"><div class="bk-app-in"><iframe src="/brokie/try/" title="Brokie: a lesson on simple versus compound interest" loading="lazy" allow="autoplay"></iframe></div></div>
 <div>
 <dl class="bk-notes">
-<div><dt>Watch</dt><dd>Words light up as they would be spoken and the chart moves with them.</dd></div>
-<div><dt>Read</dt><dd>The whole line at once. Move on when you are ready.</dd></div>
-<div><dt>Your turn</dt><dd>Drag the rate. Higher rates make the same future money worth less today.</dd></div>
-<div><dt>Question</dt><dd>Get it wrong and you lose a heart; the question waits until you get it right.</dd></div>
+<div><dt>Watch and listen</dt><dd>The narrator reads each line while the charts move with her. Skip back and forward, or change the speed.</dd></div>
+<div><dt>Read quietly</dt><dd>No sound. Tap through at your own pace; the speaker button switches between the two at any time.</dd></div>
+<div><dt>Your turn</dt><dd>Part six hands you the years and the rate. Drag them and watch compound interest pull away.</dd></div>
+<div><dt>Questions</dt><dd>Five questions to finish. A wrong answer costs a heart and comes back until you get it right.</dd></div>
 </dl>
-<p class="ap-explorer-note">For learning, not financial advice.</p>
+<p class="ap-explorer-note">Nothing you do here is saved. For learning, not financial advice.</p>
 </div>
 </div>
 </section>
@@ -410,31 +209,10 @@
 <p class="ap-label">How it changed</p>
 <h2>The first version was a textbook on a phone.</h2>
 <p>The first build explained each idea in a card of text, then asked five questions. Friends who tested it said the same thing: it was no better than a textbook. So the lessons were rebuilt as moving stories.</p>
-<div class="bk-ba" style="margin-top:var(--s-7)">
-<figure>
-<div class="bk-mini" aria-hidden="true"><div class="sc">
-<div class="top"><span>×</span><i style="--p:30%"></i><em>♥ 5</em></div>
-<span class="k">Lesson 3</span>
-<span class="t" style="font-size:15px">Present value</span>
-<div class="lines"><i style="width:100%"></i><i style="width:94%"></i><i style="width:98%"></i><i style="width:90%"></i><i style="width:96%"></i><i style="width:84%"></i><i style="width:97%"></i><i style="width:62%"></i></div>
-<div class="box"><span class="k">Example</span><div class="lines"><i style="width:95%"></i><i style="width:88%"></i><i style="width:70%"></i></div></div>
-<div class="lines"><i style="width:99%"></i><i style="width:91%"></i><i style="width:76%"></i></div>
-<div class="btn">Continue</div>
-</div></div>
-<figcaption>Before: a card of text</figcaption>
-</figure>
+<div class="bk-shots" style="margin-top:var(--s-7)">
+<figure><div class="bk-ph"><img src="/brokie/img/before.jpg" width="480" height="1044" alt="The first build: compound interest explained as a card of text with a worked example" loading="lazy" decoding="async"></div><figcaption>Before: a card of text</figcaption></figure>
 <span class="arrow" aria-hidden="true">→</span>
-<figure>
-<div class="bk-mini" aria-hidden="true"><div class="sc">
-<div class="top"><span>×</span><i style="--p:55%"></i><em>♥ 5</em></div>
-<div class="seg"><span>Watch</span><span>Read</span></div>
-<span class="k">Step 3</span>
-<p class="cap">Run it backwards: it is worth <b>$681</b> today.</p>
-<div class="bars"><i class="hi" style="height:58%"></i><i style="height:63%"></i><i style="height:68%"></i><i style="height:73%"></i><i style="height:79%"></i><i style="height:86%"></i></div>
-<div class="btn">Pause</div>
-</div></div>
-<figcaption>After: an animated story</figcaption>
-</figure>
+<figure><div class="bk-ph"><img src="/brokie/img/watch.jpg" width="480" height="1044" alt="The same idea now: an animated race between simple and compound interest" loading="lazy" decoding="async"></div><figcaption>After: the same idea as a story</figcaption></figure>
 </div>
 <ol class="bk-time">
 <li><strong>Text lessons</strong><span>First complete app: five courses, exams and certificates.</span></li>
@@ -477,8 +255,8 @@
 </section>
 
 <nav aria-label="Case study navigation" class="ap-case-end-nav">
-<a class="ap-text-link" href="/"><span aria-hidden="true" class="ap-glyph ap-glyph-back">←</span>Home</a>
-<a class="ap-text-link" href="/finance/ferrari">Next: Ferrari: where scarcity drives value<span aria-hidden="true" class="ap-glyph">→</span></a>
+<a class="ap-text-link" href="/apps"><span aria-hidden="true" class="ap-glyph ap-glyph-back">←</span>All apps</a>
+<a class="ap-text-link" href="/finance">Finance projects<span aria-hidden="true" class="ap-glyph">→</span></a>
 </nav>
 </article>
   </main>
@@ -489,6 +267,7 @@
       <a href="/">Home</a>
       <a href="/finance">Finance</a>
       <a href="/engineering">Engineering</a>
+      <a href="/apps">Apps</a>
       <a href="/cv">CV</a>
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
@@ -504,153 +283,12 @@
     store.href = APP_STORE_URL; store.target = '_blank'; store.rel = 'noopener noreferrer';
     store.removeAttribute('aria-disabled');
     store.innerHTML = 'App Store<span aria-hidden="true" class="ap-glyph">↗</span>';
-  } else {
-    store.style.opacity = '.55'; store.style.cursor = 'default';
-  }
+  } else { store.style.opacity = '.55'; store.style.cursor = 'default'; }
 
-  const $ = id => document.getElementById(id);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const money = n => '$' + Math.round(n).toLocaleString('en-US');
-  const el = {
-    text: $('bk-text'), chip: $('bk-chip'), bar: $('bk-bar'), chart: $('bk-chart'), cap: $('bk-cap'),
-    turn: $('bk-turn'), rate: $('bk-rate'), rateOut: $('bk-rate-out'), pv: $('bk-pv'),
-    quiz: $('bk-quiz'), fb: $('bk-feedback'), done: $('bk-done'), hearts: $('bk-hearts'),
-    next: $('bk-next'), back: $('bk-back')
-  };
-  const options = [...el.quiz.querySelectorAll('button')];
-
-  // Chart: six columns, now to year 5.
-  const cols = [0, 1, 2, 3, 4, 5].map(y => {
-    const c = document.createElement('div'); c.className = 'bk-col';
-    c.innerHTML = `<em></em><i></i><small>${y === 0 ? 'Now' : 'Year ' + y}</small>`;
-    el.chart.appendChild(c);
-    return {bar: c.querySelector('i'), label: c.querySelector('em')};
-  });
-  const pvAt = (r, y) => 1000 / Math.pow(1 + r, 5 - y);
-  function draw(kind, r) {
-    cols.forEach((c, y) => {
-      let v = pvAt(r, y), cls = 'ink', label = y === 0 || y === 5;
-      if (kind === 'future') { v = y === 5 ? 1000 : 0; label = y === 5; }
-      if (kind === 'pv') cls = y === 0 ? 'hi' : '';
-      if (kind === 'turn') cls = y === 0 ? 'hi' : 'ink';
-      c.bar.className = cls;
-      c.bar.style.height = (v / 1000 * 84) + '%';
-      c.label.textContent = v ? money(v) : '';
-      c.label.classList.toggle('on', label);
-    });
-    el.cap.textContent = kind === 'future' ? 'Paid to you in year 5'
-      : kind === 'grow' ? '$681 growing at 8% a year'
-      : 'Value today of $1,000 in each year · ' + Math.round(r * 100) + '%';
-  }
-
-  const steps = [
-    {type: 'say', chart: 'future', text: '$1,000 paid to you in five years is <b>not</b> worth $1,000 today.'},
-    {type: 'say', chart: 'grow', text: 'Money you have now can earn interest. At 8% a year, $681 today grows into <b>$1,000</b> by year five.'},
-    {type: 'say', chart: 'pv', text: 'So run it backwards: $1,000 in five years is worth about <b>$681</b> today. That is its present value.'},
-    {type: 'turn', chart: 'turn', text: 'Your turn. Drag the rate and watch what that $1,000 is worth <b>today</b>.'},
-    {type: 'say', chart: 'turn', text: 'Higher rate, lower value today. Value every future cash flow like this and add them up: a <b>discounted cash flow</b>.'},
-    {type: 'quiz', text: 'If the discount rate rises, the present value of a future cash flow:'}
-  ];
-
-  let i = 0, mode = 'watch', playing = false, timers = [], hearts = 5, answered = false, rate = 0.08;
-  const stop = () => { timers.forEach(clearTimeout); timers = []; };
-
-  function render() {
-    stop();
-    const finished = i >= steps.length;
-    const s = steps[i] || {};
-    el.bar.style.width = (Math.min(i, steps.length) / steps.length * 100) + '%';
-    el.done.classList.toggle('on', finished);
-    el.text.style.display = el.chip.style.display = finished ? 'none' : '';
-    el.chart.style.display = finished || s.type === 'quiz' ? 'none' : '';
-    el.turn.classList.toggle('on', s.type === 'turn');
-    el.quiz.classList.toggle('on', s.type === 'quiz');
-    el.back.style.visibility = i === 0 ? 'hidden' : 'visible';
-    if (finished) { playing = false; el.next.textContent = 'Replay'; el.next.disabled = false; return; }
-
-    el.chip.textContent = s.type === 'turn' ? 'Your turn' : s.type === 'quiz' ? 'Question' : `Step ${i + 1} of ${steps.length}`;
-    if (s.chart) draw(s.chart, s.chart === 'turn' ? rate : 0.08);
-
-    // Watch: words light up as they would be spoken. Read: the whole line at once.
-    const parts = s.text.replace(/<b>(.*?)<\/b>/g, (m, t) => '<b>' + t.replace(/ /g, '\u00a0') + '</b>').split(' ');
-    el.text.innerHTML = parts.map(w => `<span class="w">${w}</span>`).join(' ');
-    const words = [...el.text.querySelectorAll('.w')];
-    const animate = mode === 'watch' && playing && !reduce && s.type !== 'quiz';
-    if (!animate) words.forEach(w => w.classList.add('on'));
-    else words.forEach((w, k) => timers.push(setTimeout(() => w.classList.add('on'), 150 + k * 210)));
-
-    if (s.type === 'quiz') {
-      el.next.textContent = answered ? 'Continue' : 'Check';
-      el.next.disabled = !answered && !options.some(o => o.getAttribute('aria-checked') === 'true');
-    } else if (mode === 'watch' && s.type === 'say') {
-      el.next.textContent = playing ? 'Pause' : 'Play';
-      el.next.disabled = false;
-      if (playing) timers.push(setTimeout(() => { i++; render(); }, 150 + words.length * 210 + (reduce ? 3500 : 1600)));
-    } else {
-      el.next.textContent = 'Continue';
-      el.next.disabled = false;
-    }
-  }
-
-  el.next.addEventListener('click', () => {
-    if (i >= steps.length) { restart(true); return; }
-    const s = steps[i];
-    if (s.type === 'quiz') { if (answered) { i++; render(); } else check(); return; }
-    if (mode === 'watch' && s.type === 'say') { playing = !playing; render(); return; }
-    if (mode === 'watch') playing = true;
-    i++; render();
-  });
-  el.back.addEventListener('click', () => { if (i > 0) { i--; playing = false; render(); } });
-
-  function restart(play) {
-    i = 0; hearts = 5; answered = false; rate = 0.08; playing = play && mode === 'watch';
-    el.rate.value = 8; el.rateOut.textContent = '8%'; el.pv.textContent = '$681';
-    el.hearts.textContent = '♥ 5'; el.hearts.setAttribute('aria-label', '5 hearts');
-    options.forEach(b => { b.className = ''; b.setAttribute('aria-checked', 'false'); });
-    el.fb.textContent = ''; el.fb.className = 'bk-feedback';
-    render();
-  }
-  $('bk-restart').addEventListener('click', () => restart(false));
-
-  document.querySelectorAll('.bk-mode button').forEach(b => b.addEventListener('click', () => {
-    mode = b.dataset.mode;
-    document.querySelectorAll('.bk-mode button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    playing = false; render();
-  }));
-
-  el.rate.addEventListener('input', () => {
-    rate = el.rate.value / 100;
-    el.rateOut.textContent = el.rate.value + '%';
-    el.pv.textContent = money(pvAt(rate, 0));
-    draw('turn', rate);
-  });
-
-  options.forEach(b => b.addEventListener('click', () => {
-    if (answered) return;
-    options.forEach(x => { x.className = ''; x.setAttribute('aria-checked', String(x === b)); });
-    el.next.disabled = false;
-  }));
-  function check() {
-    const pick = options.find(o => o.getAttribute('aria-checked') === 'true');
-    if (!pick) return;
-    if (pick.dataset.v !== 'falls') {
-      hearts = Math.max(0, hearts - 1);
-      el.hearts.textContent = '♥ ' + hearts; el.hearts.setAttribute('aria-label', hearts + ' hearts');
-      pick.className = 'wrong';
-      el.fb.className = 'bk-feedback no';
-      el.fb.innerHTML = '<strong>Not quite. One heart lost.</strong>A higher rate means money today could grow faster, so the same future payment is worth less now. Try again.';
-      el.next.disabled = true;
-      return;
-    }
-    answered = true;
-    pick.className = 'right';
-    el.fb.className = 'bk-feedback ok';
-    el.fb.innerHTML = '<strong>Correct.</strong>A higher discount rate shrinks every future cash flow. It is one reason valuations tend to fall when interest rates rise.';
-    if (navigator.vibrate) navigator.vibrate(12);
-    el.next.textContent = 'Continue';
-  }
-
-  render();
+  // Fit the live app (a 390 × 844 phone) to the space available.
+  const box = document.getElementById('bk-app');
+  const fit = () => { const w = box.parentElement.clientWidth; box.style.setProperty('--s', Math.min(1, w / 390, 760 / 844).toFixed(3)); };
+  fit(); addEventListener('resize', fit, {passive: true});
 })();
 </script>
 </body>
